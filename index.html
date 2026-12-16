@@ -43,16 +43,23 @@
       </div>
     </header>
 
-    <!-- Экран входа: выбор имени и кнопка подтверждения до показа заданий -->
+    <!-- Экран входа: выбор имени, согласие с правилами академической честности и кнопка подтверждения -->
     <section id="student-gate-card" class="panel rounded-2xl p-6 md:p-8 max-w-2xl mx-auto space-y-4">
       <div class="space-y-1">
         <h1 id="ui-gate-title" class="text-lg font-extrabold text-amber-400 uppercase tracking-wide">
           Вход в экзамен: выбор студента
         </h1>
         <p id="ui-gate-desc" class="text-xs text-slate-300 leading-relaxed">
-          Сначала выберите свою фамилию из списка и нажмите «Подтвердить». После этого откроются задания и запустится таймер на 50 минут.
+          Сначала выберите свою фамилию из списка, подтвердите соблюдение правил академической честности и нажмите «Подтвердить». После этого откроются задания и запустится таймер на 50 минут.
         </p>
       </div>
+
+      <label class="flex items-start gap-2.5 bg-[#0e1015] border border-amber-500/35 rounded-xl p-3.5 cursor-pointer select-none hover:border-amber-400/60 transition">
+        <input id="honesty-checkbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-amber-500 cursor-pointer shrink-0" />
+        <span id="ui-honesty-text" class="text-xs text-slate-200 leading-relaxed">
+          Я подтверждаю, что ознакомлен(а) и обязуюсь строго соблюдать Правила академической честности и Этический кодекс AlmaU. Я осознаю полную ответственность за их нарушение: в случае списывания, использования посторонней помощи или неразрешённых ресурсов результаты моего экзамена будут аннулированы с выставлением оценки FX (пересдача).
+        </span>
+      </label>
 
       <div class="space-y-2">
         <label for="student-select" id="ui-student-lbl" class="block text-xs text-slate-300 font-semibold">
