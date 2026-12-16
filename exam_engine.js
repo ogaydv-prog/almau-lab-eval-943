@@ -6,7 +6,7 @@
  * - После отправки таймер останавливается
  */
 
-const EXAM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyQQJhPVp3LaECyqpb8tNnMQuMCLaUcKxChiDQFJbp3KoBLylw15XRN-MUH-Hvb71833A/exec";
+const EXAM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzH-9WUBcXqQWtM3S9gSz7jCpTYmPXjLZA3kcttLclfn_y4-YEkUx9Ve_1oeWekQ7r3NQ/exec";
 const EXAM_DURATION_MS = 50 * 60 * 1000;
 const EXAM_STORAGE_KEY = "almau_micro_final_2026_gate_v1";
 const EXAM_PENALTY_3_LEAVES = 15;
