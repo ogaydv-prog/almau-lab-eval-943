@@ -2,22 +2,24 @@
  * Клиентский модуль микроэкономических заданий (RU / EN)
  * Единый режим для всей группы и проверки:
  * - 4 типа заданий: monopoly, cournot, regulation, mpl
- * - Каждому студенту назначаются 2 разных задания из 4 (слоты 1 и 2)
+ * - Каждому студенту назначаются все 4 задания (слоты 1, 2, 3, 4) в перемешанном порядке
  */
 
-const MICRO_TICKET_PAIRS = [
-  ['monopoly', 'cournot'],
-  ['monopoly', 'regulation'],
-  ['monopoly', 'mpl'],
-  ['cournot', 'regulation'],
-  ['cournot', 'mpl'],
-  ['regulation', 'mpl']
+const MICRO_TICKET_ORDERS = [
+  ['monopoly', 'cournot', 'regulation', 'mpl'],
+  ['cournot', 'regulation', 'mpl', 'monopoly'],
+  ['regulation', 'mpl', 'monopoly', 'cournot'],
+  ['mpl', 'monopoly', 'cournot', 'regulation'],
+  ['monopoly', 'regulation', 'mpl', 'cournot'],
+  ['cournot', 'mpl', 'monopoly', 'regulation'],
+  ['regulation', 'monopoly', 'cournot', 'mpl'],
+  ['mpl', 'cournot', 'regulation', 'monopoly']
 ];
 
-function getStudentMicroPair(studentId) {
+function getStudentMicroOrder(studentId) {
   const sid = Math.max(0, Number(studentId) || 0);
   const idx = sid === 0 ? 0 : (sid - 1);
-  return MICRO_TICKET_PAIRS[idx % MICRO_TICKET_PAIRS.length];
+  return MICRO_TICKET_ORDERS[idx % MICRO_TICKET_ORDERS.length];
 }
 
 // ============================================================================
@@ -1062,8 +1064,8 @@ function mountMpl(containerEl, slotNum, studentId, lang) {
 }
 
 function mountMicroSlot(slotNum, containerEl, studentId, lang) {
-  const pair = getStudentMicroPair(studentId);
-  const taskType = pair[slotNum - 1];
+  const order = getStudentMicroOrder(studentId);
+  const taskType = order[slotNum - 1];
   if (taskType === 'monopoly') mountMonopoly(containerEl, slotNum, studentId, lang);
   else if (taskType === 'cournot') mountCournot(containerEl, slotNum, studentId, lang);
   else if (taskType === 'regulation') mountRegulation(containerEl, slotNum, studentId, lang);
