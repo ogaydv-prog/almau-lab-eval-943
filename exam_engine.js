@@ -1,5 +1,5 @@
 /**
- * Единый движок финального экзамена по Экономике (AlmaU)
+ * Единый движок финального экзамена по Микроэкономике (AlmaU)
  * - При каждом входе / открытии страницы — чистое окно выбора студента
  * - Только после выбора студента и нажатия «Подтвердить» открываются задания и запускается таймер 50:00
  * - После отправки таймер останавливается
@@ -7,37 +7,34 @@
 
 const EXAM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyQQJhPVp3LaECyqpb8tNnMQuMCLaUcKxChiDQFJbp3KoBLylw15XRN-MUH-Hvb71833A/exec";
 const EXAM_DURATION_MS = 50 * 60 * 1000;
-const EXAM_STORAGE_KEY = "almau_econ_final_2026_gate_v3";
+const EXAM_STORAGE_KEY = "almau_micro_final_2026_gate_v1";
 const EXAM_PENALTY_3_LEAVES = 15;
 
 const STUDENTS_EXAM = [
-  { id: 0, name: "Замотина Дарья Астемировна (ТЕСТ)" },
-  { id: 1, name: "Абдихай Салтанат Жалғасқызы" },
-  { id: 2, name: "Абдрахманов Бабур Хамза улы" },
-  { id: 3, name: "Адильхан Надия Берікқызы" },
-  { id: 4, name: "Альдада Хебаталла с.м." },
-  { id: 5, name: "Бахытов Алимжан Бахыткалиулы" },
-  { id: 6, name: "Белачев Нигус Дамте" },
-  { id: 7, name: "Жұмажан Осман Дарменұлы" },
-  { id: 8, name: "Замотина Дарья Астемировна (Отчислен)" },
-  { id: 9, name: "Кабдрахманова Ажар Ниязовна" },
-  { id: 10, name: "Ким Есфирь Севастьяновна" },
-  { id: 11, name: "Кожахметова Малика Азаматовна" },
-  { id: 12, name: "Көшкінбай Айару Арманқызы" },
-  { id: 13, name: "Сериккалиева Еңлік Думанқызы" },
-  { id: 14, name: "Степанченко Савелий Дмитриевич" },
-  { id: 15, name: "Сулейменова Айдана Нурлановна" },
-  { id: 16, name: "Толстова Эвелина Евгеньевна" },
-  { id: 17, name: "Хирана Касита Путри" },
-  { id: 18, name: "Хусаинова Адия Галимовна" },
-  { id: 19, name: "Шабанов Анварбек" },
-  { id: 20, name: "Югай Ксения Альбертовна" },
-  { id: 21, name: "Джұмағұл Әмірлан Мағауияұлы" }
+  { id: 0, name: "Марат Жанибек Доcжанулы (ТЕСТ)" },
+  { id: 1, name: "Айболқызы Алиназ" },
+  { id: 2, name: "Айткали Амир Русланулы" },
+  { id: 3, name: "Амантай Әмина Бейбітқызы" },
+  { id: 4, name: "Гуляев Никита Константинович" },
+  { id: 5, name: "Ефремов Далир Игоревич" },
+  { id: 6, name: "Жалпакова Ажар Бауыржановна" },
+  { id: 7, name: "Казумов Руслан" },
+  { id: 8, name: "Канатова Сауле Канатовна" },
+  { id: 9, name: "Ким Екатерина Максимовна" },
+  { id: 10, name: "Курбанов Игорь Сергеевич" },
+  { id: 11, name: "Құдайберген Бақыт Нұрланұлы" },
+  { id: 12, name: "Мехтипур Альберт Мерабович" },
+  { id: 13, name: "Рамазанова Аяла Амиржановна" },
+  { id: 14, name: "Снесарев Даниил Сергеевич" },
+  { id: 15, name: "Ткаченко Алина Евгеньевна" },
+  { id: 16, name: "Тойбай Тоғжан Талғатқызы" },
+  { id: 17, name: "Тухтамова Анель Романовна" },
+  { id: 18, name: "Чаблина Карина Сергеевна" }
 ];
 
 const I18N = {
   ru: {
-    examBadge: "ЭКЗАМЕН • ЭКОНОМИКА",
+    examBadge: "ЭКЗАМЕН • МИКРОЭКОНОМИКА",
     gateTitle: "Вход в экзамен: выбор студента",
     gateDesc: "Сначала выберите свою фамилию из списка и нажмите «Подтвердить». После этого откроются задания и запустится таймер на 50 минут.",
     studentLbl: "Студент:",
@@ -48,7 +45,7 @@ const I18N = {
     timeLbl: "Осталось:",
     timeDone: "ОТПРАВЛЕНО",
     proctorNote: "⚠ Выход со вкладки фиксируется системой контроля",
-    tabs: ["Задание 1 (Микро)", "Задание 2 (Микро)", "Задание 3 (Макро)", "Задание 4 (Макро)"],
+    tabs: ["Задание 1", "Задание 2", "Задание 3", "Задание 4"],
     finalHint: "Заполните все 4 задания во вкладках выше и нажмите единую кнопку отправки в конце экзамена.",
     submitAllTxt: "Завершить экзамен и отправить все ответы",
     selectPlaceholder: "— Выберите свою фамилию из списка —",
@@ -61,7 +58,7 @@ const I18N = {
     offlineSaved: (done) => `⚠ Нет интернета: ответы сохранены на устройстве (заполнено ${done}/4). Нажмите отправку повторно при появлении сети.`
   },
   en: {
-    examBadge: "FINAL EXAM • ECONOMICS",
+    examBadge: "FINAL EXAM • MICROECONOMICS",
     gateTitle: "Exam Entry: Select Student",
     gateDesc: "First select your name from the list and click \"Confirm\". Only then will the tasks open and the 50-minute timer start.",
     studentLbl: "Student:",
@@ -72,7 +69,7 @@ const I18N = {
     timeLbl: "Time left:",
     timeDone: "SUBMITTED",
     proctorNote: "⚠ Tab switching is monitored by proctoring",
-    tabs: ["Task 1 (Micro)", "Task 2 (Micro)", "Task 3 (Macro)", "Task 4 (Macro)"],
+    tabs: ["Task 1", "Task 2", "Task 3", "Task 4"],
     finalHint: "Complete all 4 tasks in the tabs above and click the single submit button at the end of the exam.",
     submitAllTxt: "Finish Exam & Submit All Answers",
     selectPlaceholder: "— Select your name from the list —",
@@ -137,8 +134,6 @@ function resetForFreshEntry() {
       const prev = JSON.parse(prevRaw);
       if (prev && prev.lang === 'en') savedLang = 'en';
     }
-    localStorage.removeItem('almau_econ_final_2026_gate_v1');
-    localStorage.removeItem('almau_econ_final_2026_gate_v2');
     localStorage.removeItem(EXAM_STORAGE_KEY);
   } catch (e) {}
 
@@ -239,18 +234,11 @@ function renderAllActiveTasks() {
   const sid = st.studentId;
   const lang = st.lang || 'ru';
 
-  const p1 = document.getElementById('task-pane-1');
-  const p2 = document.getElementById('task-pane-2');
-  const p3 = document.getElementById('task-pane-3');
-  const p4 = document.getElementById('task-pane-4');
-
   if (window.MicroTasks) {
-    if (p1) window.MicroTasks.mountMicroSlot(1, p1, sid, lang);
-    if (p2) window.MicroTasks.mountMicroSlot(2, p2, sid, lang);
-  }
-  if (window.MacroTasks) {
-    if (p3) window.MacroTasks.mountAdAsTask(p3, sid, lang);
-    if (p4) window.MacroTasks.mountMonetaryTask(p4, sid, lang);
+    [1, 2, 3, 4].forEach(slotNum => {
+      const pane = document.getElementById(`task-pane-${slotNum}`);
+      if (pane) window.MicroTasks.mountMicroSlot(slotNum, pane, sid, lang);
+    });
   }
 }
 
@@ -384,6 +372,7 @@ async function submitFullExam() {
 
   const startMs = st.startTime || Date.now();
   const payload = {
+    course: 'Microeconomics',
     studentId: st.studentId,
     studentName: st.studentName,
     lang: st.lang || 'ru',
@@ -535,6 +524,7 @@ function initProctoring() {
     lastTs = Date.now();
 
     const st = getExamState();
+    // Для тестового студента (#0 Марат Жанибек Доcжанулы) прокторинг отключён
     if (!st.confirmed || st.studentId <= 0 || st.submitted) return;
     st.tabLeaves = (st.tabLeaves || 0) + 1;
     saveExamState(st);
