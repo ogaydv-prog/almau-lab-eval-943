@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AlmaU — Final Exam (Economics)</title>
+  <title>AlmaU — Final Exam (Microeconomics)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: #090b10; color: #f8fafc; font-family: Inter, system-ui, sans-serif; }
@@ -19,7 +19,7 @@
     <header class="panel rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
         <span id="ui-exam-badge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 font-bold text-xs tracking-wide shrink-0">
-          ЭКЗАМЕН • ЭКОНОМИКА
+          ЭКЗАМЕН • МИКРОЭКОНОМИКА
         </span>
         <span id="ui-active-student-pill" class="text-xs text-slate-300 font-semibold">
           Студент не подтверждён
@@ -73,10 +73,10 @@
     <div id="exam-workspace" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-2">
-          <button data-tab="1" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-sky-500 text-slate-950 font-bold cursor-pointer">Задание 1 (Микро)</button>
-          <button data-tab="2" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 2 (Микро)</button>
-          <button data-tab="3" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 3 (Макро)</button>
-          <button data-tab="4" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 4 (Макро)</button>
+          <button data-tab="1" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-sky-500 text-slate-950 font-bold cursor-pointer">Задание 1</button>
+          <button data-tab="2" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 2</button>
+          <button data-tab="3" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 3</button>
+          <button data-tab="4" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 text-slate-300 border border-slate-700 cursor-pointer">Задание 4</button>
         </div>
         <div class="flex items-center gap-3 text-xs">
           <span id="ui-proctor-note" class="text-amber-300/90">⚠ Выход со вкладки фиксируется системой контроля</span>
@@ -105,6 +105,5 @@
 
   <script src="exam_engine.js"></script>
   <script src="micro_tasks.js"></script>
-  <script src="macro_tasks.js"></script>
 </body>
 </html>
