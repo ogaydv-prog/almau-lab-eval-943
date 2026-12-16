@@ -1,6 +1,7 @@
 /**
  * Единый движок финального экзамена по Микроэкономике (AlmaU)
  * - При каждом входе / открытии страницы — чистое окно выбора студента
+ * - Требуется подтверждение Правил академической честности и Этического кодекса AlmaU
  * - Только после выбора студента и нажатия «Подтвердить» открываются задания и запускается таймер 50:00
  * - После отправки таймер останавливается
  */
@@ -36,7 +37,9 @@ const I18N = {
   ru: {
     examBadge: "ЭКЗАМЕН • МИКРОЭКОНОМИКА",
     gateTitle: "Вход в экзамен: выбор студента",
-    gateDesc: "Сначала выберите свою фамилию из списка и нажмите «Подтвердить». После этого откроются задания и запустится таймер на 50 минут.",
+    gateDesc: "Сначала выберите свою фамилию из списка, подтвердите соблюдение правил академической честности и нажмите «Подтвердить». После этого откроются задания и запустится таймер на 50 минут.",
+    honestyText: "Я подтверждаю, что ознакомлен(а) и обязуюсь строго соблюдать Правила академической честности и Этический кодекс AlmaU. Я осознаю полную ответственность за их нарушение: в случае списывания, использования посторонней помощи или неразрешённых ресурсов результаты моего экзамена будут аннулированы с выставлением оценки FX (пересдача).",
+    errNeedHonesty: "⚠ Сначала отметьте галочкой согласие с Правилами академической честности и Этическим кодексом AlmaU.",
     studentLbl: "Студент:",
     confirmBtn: "Подтвердить",
     notConfirmedPill: "Студент не подтверждён",
@@ -60,7 +63,9 @@ const I18N = {
   en: {
     examBadge: "FINAL EXAM • MICROECONOMICS",
     gateTitle: "Exam Entry: Select Student",
-    gateDesc: "First select your name from the list and click \"Confirm\". Only then will the tasks open and the 50-minute timer start.",
+    gateDesc: "First select your name from the list, confirm compliance with the Academic Integrity Rules, and click \"Confirm\". Only then will the tasks open and the 50-minute timer start.",
+    honestyText: "I confirm that I have read and undertake to strictly comply with the Academic Integrity Rules and the Code of Ethics of AlmaU. I acknowledge full responsibility for any violation: in case of cheating, unauthorized assistance, or prohibited resources, my exam results will be annulled and a grade of FX (retake) will be assigned.",
+    errNeedHonesty: "⚠ Please check the box confirming compliance with the AlmaU Academic Integrity Rules and Code of Ethics first.",
     studentLbl: "Student:",
     confirmBtn: "Confirm",
     notConfirmedPill: "Student not confirmed",
@@ -139,6 +144,9 @@ function resetForFreshEntry() {
 
   examState = createFreshState(savedLang);
   saveExamState(examState);
+
+  const cbHonesty = document.getElementById('honesty-checkbox');
+  if (cbHonesty) cbHonesty.checked = false;
 
   const timerEl = document.getElementById('exam-timer');
   if (timerEl) {
@@ -256,6 +264,7 @@ function applyLanguage(lang) {
   setText('ui-exam-badge', dict.examBadge);
   setText('ui-gate-title', dict.gateTitle);
   setText('ui-gate-desc', dict.gateDesc);
+  setText('ui-honesty-text', dict.honestyText);
   setText('ui-student-lbl', dict.studentLbl);
   setText('ui-confirm-btn', dict.confirmBtn);
   setText('ui-calc-btn', dict.calcBtn);
@@ -319,9 +328,17 @@ function initStudentDropdown() {
 
 function confirmStudentEntry() {
   const sel = document.getElementById('student-select');
+  const cbHonesty = document.getElementById('honesty-checkbox');
   const statusEl = document.getElementById('gate-status');
   const st = getExamState();
   const dict = I18N[st.lang || 'ru'];
+
+  if (!cbHonesty || !cbHonesty.checked) {
+    if (statusEl) {
+      statusEl.innerHTML = `<span class="text-red-400 font-bold">${dict.errNeedHonesty}</span>`;
+    }
+    return;
+  }
 
   const id = sel ? Number(sel.value) : -1;
   const found = STUDENTS_EXAM.find(s => s.id === id);
@@ -335,6 +352,7 @@ function confirmStudentEntry() {
   st.studentId = found.id;
   st.studentName = found.name;
   st.confirmed = true;
+  st.honestyAccepted = true;
   st.lockedStudent = found.id > 0;
   st.submitted = false;
   st.tabLeaves = 0;
@@ -375,6 +393,7 @@ async function submitFullExam() {
     course: 'Microeconomics',
     studentId: st.studentId,
     studentName: st.studentName,
+    honestyAccepted: Boolean(st.honestyAccepted),
     lang: st.lang || 'ru',
     startTime: formatAstanaTime(startMs),
     startTimeMs: startMs,
